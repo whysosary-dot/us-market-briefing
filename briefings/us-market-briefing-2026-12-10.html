@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>미국 시장 모닝 브리핑 | 2026.12.09</title>
+<style>
+  @page { size: A4 portrait; margin: 2mm 2.4mm; }
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+  :root {
+    --red: #dc2626; --red-bg: #fef2f2; --red-light: #fee2e2;
+    --blue: #2563eb; --blue-bg: #eff6ff; --blue-light: #dbeafe;
+    --green: #16a34a; --green-bg: #f0fdf4;
+    --amber: #d97706; --amber-bg: #fffbeb;
+    --slate: #334155; --slate2: #64748b; --slate3: #94a3b8;
+    --slate4: #cbd5e1; --slate5: #e2e8f0; --slate6: #f1f5f9;
+    --white: #ffffff; --ink: #0f172a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+  body { font-family: 'Noto Sans KR', -apple-system, sans-serif; color: var(--ink); background: var(--white); font-size: 13.5pt; line-height: 1.5; }
+  .page { width: 100%; max-width: 100%; margin: 0 auto; }
+  .page-break { page-break-before: always; }
+  .nb { page-break-inside: avoid; break-inside: avoid; }
+  @media screen {
+    body { background: #e2e8f0; padding: 0; margin: 0; }
+    .page { background: #fff; padding: 4px 6px; box-shadow: 0 4px 20px rgba(0,0,0,0.12); border-radius: 6px; margin-bottom: 4px; width: 100%; max-width: 100%; }
+  }
+  @media print { .page { width: 100%; max-width: 100%; padding: 0; } }
+
+  .hdr { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%) !important; border-radius: 8px; padding: 14px 18px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; color: #fff; }
+  .hdr h1 { font-size: 22.5pt; font-weight: 900; letter-spacing: -0.8px; }
+  .hdr .sub { font-size: 11.25pt; color: #94a3b8; margin-top: 2px; font-weight: 400; }
+  .hdr .dt { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); padding: 5px 14px; border-radius: 20px; font-size: 12pt; font-weight: 700; }
+
+  .hero { border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+  .hero.positive { background: linear-gradient(135deg, #fef2f2 0%, #fff1f2 100%) !important; border: 1.5px solid #fca5a5; }
+  .hero.positive .hero-icon { background: var(--red); }
+  .hero.positive .hero-text { color: #991b1b; }
+  .hero.positive .hero-text b { color: var(--red); }
+  .hero.negative { background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%) !important; border: 1.5px solid #93c5fd; }
+  .hero.negative .hero-icon { background: var(--blue); }
+  .hero.negative .hero-text { color: #1e3a8a; }
+  .hero.negative .hero-text b { color: var(--blue); }
+  .hero.mixed { background: linear-gradient(135deg, #fffbeb 0%, #fefce8 100%) !important; border: 1.5px solid #fde68a; }
+  .hero.mixed .hero-icon { background: var(--amber); }
+  .hero.mixed .hero-text { color: #92400e; }
+  .hero.mixed .hero-text b { color: var(--amber); }
+  .hero-icon { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; color: #fff; }
+  .hero-text { font-size: 12.75pt; line-height: 1.6; }
+
+  .kpi-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-bottom: 12px; }
+  .kpi { text-align: center; padding: 8px 4px; border-radius: 6px; border: 1px solid var(--slate5); }
+  .kpi.neg { background: var(--blue-bg); border-color: var(--blue-light); }
+  .kpi.pos { background: var(--red-bg); border-color: var(--red-light); }
+  .kpi.neu { background: var(--slate6); }
+  .kpi-lb { font-size: 9.75pt; font-weight: 700; color: var(--slate3); text-transform: uppercase; letter-spacing: 0.5px; }
+  .kpi-v { font-size: 19.5pt; font-weight: 900; margin-top: 2px; }
+
+  .top2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+
+  .sent { border: 1px solid var(--slate5); border-radius: 8px; padding: 12px 14px; background: var(--white); }
+  .sent-hdr { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .sent-badge { font-size: 16.5pt; font-weight: 900; padding: 4px 12px; border-radius: 16px; }
+  .sent-badge.fear { color: var(--amber); background: var(--amber-bg); border: 1px solid #fde68a; }
+  .sent-badge.extreme-fear { color: var(--blue); background: var(--blue-bg); border: 1px solid var(--blue-light); }
+  .sent-badge.greed { color: var(--red); background: var(--red-bg); border: 1px solid var(--red-light); }
+  .sent-badge.neutral { color: var(--slate2); background: var(--slate6); border: 1px solid var(--slate5); }
+  .sent-mode { font-size: 11.25pt; font-weight: 700; color: var(--blue); background: var(--blue-bg); border: 1px solid #bfdbfe; padding: 3px 10px; border-radius: 12px; }
+  .gauge-wrap { margin-top: 6px; }
+  .gauge-lbl { display: flex; justify-content: space-between; font-size: 9pt; color: var(--slate3); margin-top: 4px; font-weight: 500; }
+
+  .idx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ix { border: 1px solid var(--slate5); border-radius: 6px; padding: 8px 10px; position: relative; overflow: hidden; }
+  .ix::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .ix.dn::after { background: var(--blue); }
+  .ix.up::after { background: var(--red); }
+  .ix-n { font-size: 9.75pt; color: var(--slate3); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+  .ix-v { font-size: 21pt; font-weight: 900; margin: 1px 0; }
+  .ix-c { font-size: 12pt; font-weight: 700; }
+  .ix-t { font-size: 9.75pt; display: inline-block; padding: 1px 5px; border-radius: 3px; font-weight: 700; margin-top: 2px; }
+  .t-dn { background: var(--blue-bg); color: var(--blue); }
+  .t-up { background: var(--red-bg); color: var(--red); }
+  .t-warn { background: var(--amber-bg); color: var(--amber); }
+
+  .stit { font-size: 15pt; font-weight: 900; color: var(--ink); margin-bottom: 6px; padding-bottom: 4px; border-bottom: 2.5px solid var(--ink); display: flex; align-items: center; gap: 6px; }
+
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mb { margin-bottom: 10px; }
+
+  .dcard { border: 1px solid var(--slate5); border-radius: 6px; padding: 8px 10px; background: var(--white); }
+  .dcard-t { font-size: 10.5pt; font-weight: 700; color: var(--slate3); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 5px; }
+  .dr { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; }
+  .dr + .dr { border-top: 1px solid var(--slate6); }
+  .dr-l { font-size: 11.25pt; color: var(--slate2); }
+  .dr-r { font-size: 11.25pt; font-weight: 700; }
+  .c-up { color: var(--red); }
+  .c-dn { color: var(--blue); }
+  .c-am { color: var(--amber); }
+
+  .sec-chart { border: 1px solid var(--slate5); border-radius: 6px; padding: 10px 12px; }
+  .sec-r { display: flex; align-items: center; gap: 6px; padding: 3px 0; }
+  .sec-nm { flex: 0 0 130px; font-size: 10.5pt; font-weight: 600; color: var(--slate); }
+  .sec-vis { flex: 1; height: 18px; background: var(--slate6); border-radius: 3px; position: relative; overflow: hidden; }
+  .sec-vis .mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--slate3); }
+  .sec-bar-c { position: absolute; top: 0; bottom: 0; width: 50%; }
+  .sec-bar-c.left { left: 0; right: auto; }
+  .sec-bar-c.right { left: 50%; right: auto; }
+  .sb { position: absolute; top: 0; height: 100%; opacity: 0.85; border-radius: 2px; min-width: 2px; }
+  .sb.up { background: var(--red); left: 0; }
+  .sb.dn { background: var(--blue); right: 0; }
+  .sec-v { flex: 0 0 70px; text-align: right; font-size: 11.25pt; font-weight: 800; }
+
+  .tbl { width: 100%; border-collapse: collapse; font-size: 12pt; }
+  .tbl th { background: var(--slate6); padding: 7px 8px; text-align: left; font-weight: 700; color: var(--slate); font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.3px; border-bottom: 2px solid var(--slate4); }
+  .tbl td { padding: 7px 8px; border-bottom: 1px solid var(--slate5); }
+  .tbl tr:nth-child(even) td { background: var(--slate6); }
+  .tk { font-weight: 900; font-size: 13.5pt; }
+  .co { font-size: 9.75pt; color: var(--slate3); font-weight: 500; }
+  .nt { font-size: 11.25pt; color: var(--slate); line-height: 1.5; }
+  .pct-pill { display: inline-block; padding: 2px 8px; border-radius: 12px; font-weight: 700; font-size: 11.25pt; }
+  .pct-pill.up { background: var(--red-bg); color: var(--red); }
+  .pct-pill.dn { background: var(--blue-bg); color: var(--blue); }
+  .pct-pill.flt { background: var(--slate6); color: var(--slate2); }
+
+  .kr-card { border: 1.5px solid var(--slate4); border-radius: 8px; overflow: hidden; }
+  .kr-hdr { background: linear-gradient(90deg, #0f172a 0%, #334155 100%); color: #fff; padding: 8px 12px; font-size: 11.25pt; font-weight: 700; }
+  .kr-body { padding: 8px 12px; }
+  .kr-r { display: grid; grid-template-columns: 110px 1fr 70px; gap: 8px; padding: 5px 0; align-items: start; }
+  .kr-r + .kr-r { border-top: 1px solid var(--slate6); }
+  .kr-sec { font-size: 11.25pt; font-weight: 700; color: var(--slate); }
+  .kr-desc { font-size: 11.25pt; color: var(--slate); line-height: 1.5; }
+  .kr-impact { font-size: 11.25pt; font-weight: 800; text-align: right; }
+
+  .ins { border-radius: 8px; padding: 12px 14px; margin-bottom: 8px; border-left: 5px solid var(--slate3); background: var(--white); }
+  .ins.i-red { border-left-color: var(--red); background: linear-gradient(90deg, #fef2f2 0%, #ffffff 30%) !important; }
+  .ins.i-blue { border-left-color: var(--blue); background: linear-gradient(90deg, #eff6ff 0%, #ffffff 30%) !important; }
+  .ins.i-green { border-left-color: var(--green); background: linear-gradient(90deg, #f0fdf4 0%, #ffffff 30%) !important; }
+  .ins.i-amber { border-left-color: var(--amber); background: linear-gradient(90deg, #fffbeb 0%, #ffffff 30%) !important; }
+  .ins h3 { font-size: 13.5pt; font-weight: 900; margin: 4px 0 6px; color: var(--ink); }
+  .ins p { font-size: 11.25pt; color: var(--slate); line-height: 1.55; }
+  .ins-tag { display: inline-block; font-size: 9.75pt; font-weight: 800; padding: 2px 8px; border-radius: 12px; }
+
+  .strat { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; border-radius: 8px; padding: 14px 16px; margin-top: 10px; }
+  .strat-mode { display: inline-block; font-size: 12.75pt; font-weight: 900; padding: 5px 14px; border-radius: 20px; background: rgba(37,99,235,0.2); color: #93c5fd; border: 1px solid rgba(37,99,235,0.4); margin-bottom: 8px; }
+  .strat-list { list-style: none; }
+  .strat-list li { padding: 7px 0; display: flex; gap: 10px; align-items: flex-start; font-size: 11.25pt; line-height: 1.55; }
+  .strat-list li + li { border-top: 1px solid rgba(255,255,255,0.08); }
+  .strat-list .bullet { width: 22px; height: 22px; border-radius: 50%; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 10.5pt; flex-shrink: 0; }
+  .strat-list b { color: #fff; }
+
+  .sched .dr-l { font-size: 11.25pt; color: var(--slate); font-weight: 500; }
+  .sched .dr-r { font-size: 11.25pt; font-weight: 700; color: var(--slate2); }
+  .tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 9.75pt; font-weight: 700; margin-left: 4px; }
+  .tag.r { background: var(--red-bg); color: var(--red); }
+  .tag.g { background: var(--green-bg); color: var(--green); }
+  .tag.b { background: var(--blue-bg); color: var(--blue); }
+  .tag.y { background: var(--amber-bg); color: var(--amber); }
+
+  .summ { border-radius: 8px; overflow: hidden; border: 1.5px solid var(--slate4); }
+  .summ-hdr { background: linear-gradient(90deg, #0f172a 0%, #334155 100%); color: #fff; padding: 7px 14px; font-size: 12.75pt; font-weight: 900; }
+  .summ-body { padding: 10px 12px; }
+  .summ-item { display: flex; gap: 8px; padding: 5px 0; align-items: flex-start; }
+  .summ-item + .summ-item { border-top: 1px solid var(--slate6); }
+  .summ-n { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11.25pt; flex-shrink: 0; }
+  .summ-t { font-size: 11.25pt; line-height: 1.55; color: var(--slate); }
+
+  .ftr { margin-top: 8px; padding-top: 6px; border-top: 1px solid var(--slate5); }
+  .ftr p { font-size: 9.75pt; color: var(--slate3); line-height: 1.5; }
+
+  /* 태블릿/데스크탑/아이패드 ≥768px */
+  @media screen and (min-width: 768px) {
+    body { padding: 0 !important; margin: 0 !important; }
+    .page { width: 100% !important; max-width: 100% !important; padding: 6px 8px !important; border-radius: 8px; margin-left:0 !important; margin-right:0 !important; }
+  }
+
+  /* 모바일 ≤767px */
+  @media screen and (max-width: 767px) {
+    body { font-size: 13px; line-height: 1.55; padding: 0 !important; margin: 0 !important; background: #f1f5f9; }
+    .page { width: 100% !important; max-width: 100% !important; padding: 4px 4px !important; margin: 0 0 2px 0 !important; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .page-break { page-break-before: auto; }
+    .hdr { padding: 12px 14px; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .hdr h1 { font-size: 17px; line-height: 1.3; }
+    .hdr .sub { font-size: 11px; line-height: 1.5; }
+    .hdr .dt { font-size: 11px; padding: 4px 12px; align-self: flex-start; }
+    .hero { flex-direction: row; align-items: flex-start; padding: 12px 14px; gap: 10px; }
+    .hero-icon { width: 32px; height: 32px; font-size: 16px; }
+    .hero-text { font-size: 12.5px; line-height: 1.65; }
+    .kpi-row { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .kpi { padding: 8px 4px; }
+    .kpi-lb { font-size: 9px; }
+    .kpi-v { font-size: 15px; }
+    .top2 { grid-template-columns: 1fr; gap: 10px; }
+    .g3 { grid-template-columns: 1fr; gap: 8px; }
+    .g2 { grid-template-columns: 1fr; gap: 8px; }
+    .idx-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .ix { padding: 8px 10px; }
+    .ix-n { font-size: 9px; }
+    .ix-v { font-size: 16px; }
+    .ix-c { font-size: 11px; }
+    .ix-t { font-size: 9px; }
+    .sent { padding: 12px 14px; }
+    .sent-badge { font-size: 13px; }
+    .sent-mode { font-size: 10px; }
+    .gauge-lbl { font-size: 8px; }
+    .dcard { padding: 10px 12px; }
+    .dcard-t { font-size: 10px; }
+    .dr { padding: 4px 0; }
+    .dr-l, .dr-r { font-size: 11px; }
+    .stit { font-size: 13px; padding-bottom: 5px; margin-bottom: 8px; }
+    .sec-chart { padding: 10px 10px; }
+    .sec-nm { flex: 0 0 88px; font-size: 10px; }
+    .sec-v { flex: 0 0 50px; font-size: 11px; }
+    .tbl { font-size: 11px; }
+    .tbl th { font-size: 9px; padding: 6px 6px; }
+    .tbl td { padding: 6px 6px; font-size: 11px; }
+    .tk { font-size: 12px; }
+    .co { font-size: 9px; }
+    .nt { font-size: 10.5px; line-height: 1.55; }
+    .pct-pill { font-size: 11px; padding: 2px 6px; }
+    .ins { padding: 12px 14px; margin-bottom: 8px; }
+    .ins h3 { font-size: 13px; line-height: 1.45; }
+    .ins p { font-size: 11.5px; line-height: 1.7; }
+    .ins-tag { font-size: 9px; }
+    .kr-card .kr-hdr { font-size: 10px; padding: 6px 10px; line-height: 1.5; }
+    .kr-r { grid-template-columns: 80px 1fr; row-gap: 4px; }
+    .kr-r .kr-impact { grid-column: 1 / -1; text-align: left; padding-top: 2px; }
+    .kr-sec { font-size: 11px; }
+    .kr-desc { font-size: 10.5px; line-height: 1.6; }
+    .kr-impact { font-size: 10.5px; }
+    .strat { padding: 12px 14px; }
+    .strat-mode { font-size: 13px; padding: 6px 14px; }
+    .strat-list li { font-size: 11.5px; padding: 6px 0; line-height: 1.7; }
+    .strat-list .bullet { width: 18px; height: 18px; font-size: 9px; }
+    .sched .dr-l { font-size: 11px; line-height: 1.6; }
+    .sched .dr-r { font-size: 10.5px; }
+    .tag { font-size: 9px; }
+    .summ-hdr { font-size: 12px; padding: 7px 14px; }
+    .summ-body { padding: 10px 12px; }
+    .summ-t { font-size: 12px; line-height: 1.7; }
+    .summ-n { width: 22px; height: 22px; font-size: 12px; }
+    .ftr p { font-size: 9.5px; line-height: 1.65; }
+  }
+
+  /* 좁은 폰 ≤420px — 추가 압축 + 극소 여백 */
+  @media screen and (max-width: 420px) {
+    .page { padding: 3px 3px !important; margin: 0 !important; }
+    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    .idx-grid { grid-template-columns: 1fr; }
+    .ix-v { font-size: 18px; }
+    .hero-text { font-size: 12px; }
+    .tbl th { font-size: 8.5px; padding: 5px 4px; }
+    .tbl td { padding: 5px 4px; font-size: 10.5px; }
+    .tk { font-size: 11px; }
+    .nt { font-size: 10px; }
+    .pct-pill { font-size: 10.5px; padding: 2px 5px; }
+  }
+</style>
+
+<link rel="stylesheet" href="https://whysosary-dot.github.io/stock-valuation/theme.css">
+<style id="sv-theme-override">body{background:var(--bg) !important;color:var(--text) !important;font-family:var(--font) !important;letter-spacing:-.01em}</style>
+<style id="sv-page-padding">
+/* 안쪽 여백 — 2026-10-05 사용자 요청: 너무 꽉 차 보여 .page 내부 여백 확대 (복제 시 승계) */
+@media screen { .page{padding:20px 24px !important;margin-bottom:12px !important} body{padding:12px !important} }
+@media screen and (min-width:768px){ .page{padding:22px 28px !important} body{padding:16px !important} }
+@media screen and (max-width:767px){ .page{padding:16px 14px !important} body{padding:8px !important} }
+@media screen and (max-width:420px){ .page{padding:14px 12px !important} body{padding:6px !important} }
+</style>
+</head>
+
+
+
+<body>
+<!-- PAGE 1 -->
+<div class="page">
+<div class="hdr nb">
+<div>
+<h1>&#127482;&#127480; 미국 시장 모닝 브리핑</h1>
+<div class="sub">12/9(수) 마감 — 연준 인상·내년 추가 인상 시사·반도체 급등·소프트웨어 급락·지수 보합 마감 · 네이버증권 · Yahoo Finance · Eurasia Business News · GuruFocus · FatTail</div>
+</div>
+<div class="dt">2026.12.10 (목) 06:30</div>
+</div>
+<div class="hero mixed nb">
+<div class="hero-icon">&#9878;</div>
+<div class="hero-text">
+<b>① 연준이 예상대로 금리를 올리고 내년 추가 인상까지 시사했다 — 지수는 결정 직후 밀렸다가 워시 의장 회견 뒤 낙폭을 되찾았다.</b>
+<b>② 3대 지수는 보합 마감, 속은 극단적으로 갈렸다 — 마이크론이 이끈 반도체·메모리 급등 vs 마이크로소프트·보안·소프트웨어 급락, 금리는 하락.</b>
+<b>③ 한국은 전일 메모리 약세를 되돌릴 여건 — HBM·장비 우호, 소프트웨어·인터넷은 유의, 브로드컴 실적과 오늘 밤 물가지표가 다음 관문.</b>
+</div>
+</div>
+<div class="kpi-row nb">
+<div class="kpi neu"><div class="kpi-lb">S&amp;P 500</div><div class="kpi-v">+0.01%</div></div>
+<div class="kpi neu"><div class="kpi-lb">NASDAQ</div><div class="kpi-v c-up">+0.16%</div></div>
+<div class="kpi neu"><div class="kpi-lb">DOW</div><div class="kpi-v">-0.01%</div></div>
+<div class="kpi pos"><div class="kpi-lb">SOX</div><div class="kpi-v c-up">+3.29%</div></div>
+<div class="kpi pos"><div class="kpi-lb">VIX</div><div class="kpi-v c-dn">21.15</div></div>
+<div class="kpi pos"><div class="kpi-lb">10Y</div><div class="kpi-v c-dn">4.96%</div></div>
+</div>
+<div class="top2 nb">
+<div class="sent">
+<div class="sent-hdr">
+<div class="sent-badge">공포 (~33, 추정)</div>
+<div class="sent-mode">연준 인상 소화 · 반도체 순환매 · 소프트웨어 이탈</div>
+</div>
+<div class="gauge-wrap">
+<svg width="100%" height="56" viewBox="0 0 280 56">
+<defs>
+<linearGradient id="g1" x1="0" x2="1">
+<stop offset="0%" stop-color="#2563eb"/>
+<stop offset="25%" stop-color="#60a5fa"/>
+<stop offset="50%" stop-color="#fbbf24"/>
+<stop offset="75%" stop-color="#fb923c"/>
+<stop offset="100%" stop-color="#dc2626"/>
+</linearGradient>
+</defs>
+<rect x="10" y="22" width="260" height="10" rx="5" fill="url(#g1)"/>
+<polygon points="96,18 103,8 89,8" fill="#0f172a"/>
+<text x="96" y="50" text-anchor="middle" font-size="9" font-weight="800" fill="#0f172a">~33</text>
+</svg>
+<div class="gauge-lbl"><span>0 극공포</span><span>25</span><span>50 중립</span><span>75</span><span>100 극탐욕</span></div>
+</div>
+<div style="margin-top:10px; font-size: 11.25pt; color:var(--slate2); line-height:1.6;">
+<b>매파적 인상 / 반도체·메모리 급등 / 소프트웨어·보안 급락 / 크립토 반등 / 금리 하락·금 강세</b>
+</div>
+</div>
+<div>
+<div class="idx-grid">
+<div class="ix up"><div class="ix-n">S&amp;P 500 (12/9)</div><div class="ix-v">7,258.07</div><div class="ix-c">+1.0 (+0.01%)</div><span class="ix-t t-warn">결정 직후 급락 뒤 회복, 보합</span></div>
+<div class="ix up"><div class="ix-n">NASDAQ (12/9)</div><div class="ix-v">24,063.38</div><div class="ix-c c-up">+37.3 (+0.16%)</div><span class="ix-t t-up">반도체가 소프트웨어 약세 상쇄</span></div>
+<div class="ix dn"><div class="ix-n">DOW (12/9)</div><div class="ix-v">50,735.17</div><div class="ix-c">-3.6 (-0.01%)</div><span class="ix-t t-warn">마이크로소프트 약세 부담</span></div>
+<div class="ix up"><div class="ix-n">RUSSELL 2000 (12/9)</div><div class="ix-v">IWM 272.44</div><div class="ix-c c-up">IWM +0.72%</div><span class="ix-t t-up">IWM ETF 기준 · 소형주 상대 강세</span></div>
+</div>
+</div>
+</div>
+<div class="g3 mb nb">
+<div class="dcard">
+<div class="dcard-t">&#127974; 금리·연준 (12/9)</div>
+<div class="dr"><span class="dr-l">기준금리 (12/9 결정)</span><span class="dr-r c-up">4.00~4.25% (+25bp, 12대0)</span></div>
+<div class="dr"><span class="dr-l">2027 점도표 중간값</span><span class="dr-r c-up">4.625% (추가 인상 2회)</span></div>
+<div class="dr"><span class="dr-l">10Y 美 국채</span><span class="dr-r c-dn">4.96% (약 -5bp)</span></div>
+<div class="dr"><span class="dr-l">2Y 美 국채</span><span class="dr-r c-dn">4.80% (약 -3bp)</span></div>
+<div class="dr"><span class="dr-l">2s10s 스프레드</span><span class="dr-r ">+17bp</span></div>
+<div class="dr"><span class="dr-l">장기채 ETF TLT</span><span class="dr-r c-up">+0.86%</span></div>
+</div>
+<div class="dcard">
+<div class="dcard-t">&#128738; 원자재 (12/9)</div>
+<div class="dr"><span class="dr-l">WTI 원유(연속물)</span><span class="dr-r ">$82.13 (보합)</span></div>
+<div class="dr"><span class="dr-l">브렌트유</span><span class="dr-r c-dn">$89.84 (-1.00%)</span></div>
+<div class="dr"><span class="dr-l">금 (선물)</span><span class="dr-r c-up">$3,875.50 (+2.06%)</span></div>
+<div class="dr"><span class="dr-l">은 ETF SLV</span><span class="dr-r c-up">+4.40%</span></div>
+<div class="dr"><span class="dr-l">에너지 XLE</span><span class="dr-r c-up">+0.26%</span></div>
+<div class="dr"><span class="dr-l">비트코인</span><span class="dr-r c-up">5만 달러 안팎 (장중, Yahoo)</span></div>
+</div>
+<div class="dcard">
+<div class="dcard-t">&#128176; 외환·변동성 (12/9)</div>
+<div class="dr"><span class="dr-l">달러지수 DXY</span><span class="dr-r c-dn">104.59 (-0.15%)</span></div>
+<div class="dr"><span class="dr-l">USD/KRW (네이버 야간)</span><span class="dr-r ">1,319.40원 (보합)</span></div>
+<div class="dr"><span class="dr-l">VIX (15:53 ET)</span><span class="dr-r c-dn">21.15 (-3.1%)</span></div>
+<div class="dr"><span class="dr-l">KOSPI (12/9 국내)</span><span class="dr-r c-dn">5,260.88 (-1.27%)</span></div>
+<div class="dr"><span class="dr-l">KOSDAQ (12/9 국내)</span><span class="dr-r c-dn">724.63 (-0.67%)</span></div>
+<div class="dr"><span class="dr-l">SK하이닉스 (12/9 국내)</span><span class="dr-r c-dn">1,232,000 (-2.99%)</span></div>
+</div>
+</div>
+<div class="nb">
+<div class="stit">&#128202; 섹터·대표 종목 등락 (12/9)</div>
+<div class="sec-chart">
+<div class="sec-r"><div class="sec-nm">모딘 MOD <span style="color:var(--slate3);">(종목)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:100%;"></div></div></div><div class="sec-v c-up">+22.70%</div></div>
+<div class="sec-r"><div class="sec-nm">마이크론 <span style="color:var(--slate3);">(종목)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:100%;"></div></div></div><div class="sec-v c-up">+11.11%</div></div>
+<div class="sec-r"><div class="sec-nm">시놉시스 <span style="color:var(--slate3);">(종목)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:100%;"></div></div></div><div class="sec-v c-up">+8.94%</div></div>
+<div class="sec-r"><div class="sec-nm">스트래티지 <span style="color:var(--slate3);">(종목)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:100%;"></div></div></div><div class="sec-v c-up">+8.85%</div></div>
+<div class="sec-r"><div class="sec-nm">코인베이스 <span style="color:var(--slate3);">(종목)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:100%;"></div></div></div><div class="sec-v c-up">+8.84%</div></div>
+<div class="sec-r"><div class="sec-nm">네비우스 <span style="color:var(--slate3);">(종목)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:100%;"></div></div></div><div class="sec-v c-up">+8.19%</div></div>
+<div class="sec-r"><div class="sec-nm">웨스턴디지털 <span style="color:var(--slate3);">(종목)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:83%;"></div></div></div><div class="sec-v c-up">+5.56%</div></div>
+<div class="sec-r"><div class="sec-nm">마벨 <span style="color:var(--slate3);">(종목)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:72%;"></div></div></div><div class="sec-v c-up">+4.83%</div></div>
+<div class="sec-r"><div class="sec-nm">AMD <span style="color:var(--slate3);">(종목)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:68%;"></div></div></div><div class="sec-v c-up">+4.51%</div></div>
+<div class="sec-r"><div class="sec-nm">은 ETF SLV <span style="color:var(--slate3);">(원자재 ETF)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:66%;"></div></div></div><div class="sec-v c-up">+4.40%</div></div>
+<div class="sec-r"><div class="sec-nm">반도체 SOX <span style="color:var(--slate3);">(지수)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:49%;"></div></div></div><div class="sec-v c-up">+3.29%</div></div>
+<div class="sec-r"><div class="sec-nm">엔비디아 <span style="color:var(--slate3);">(종목)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:34%;"></div></div></div><div class="sec-v c-up">+2.28%</div></div>
+<div class="sec-r"><div class="sec-nm">금 (선물) <span style="color:var(--slate3);">(원자재)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:31%;"></div></div></div><div class="sec-v c-up">+2.06%</div></div>
+<div class="sec-r"><div class="sec-nm">소재 XLB <span style="color:var(--slate3);">(업종)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:19%;"></div></div></div><div class="sec-v c-up">+1.27%</div></div>
+<div class="sec-r"><div class="sec-nm">산업재 XLI <span style="color:var(--slate3);">(업종)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:16%;"></div></div></div><div class="sec-v c-up">+1.09%</div></div>
+<div class="sec-r"><div class="sec-nm">장기채 TLT <span style="color:var(--slate3);">(채권 ETF)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:13%;"></div></div></div><div class="sec-v c-up">+0.86%</div></div>
+<div class="sec-r"><div class="sec-nm">기술 XLK <span style="color:var(--slate3);">(업종)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:12%;"></div></div></div><div class="sec-v c-up">+0.83%</div></div>
+<div class="sec-r"><div class="sec-nm">러셀2000(IWM) <span style="color:var(--slate3);">(ETF)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:11%;"></div></div></div><div class="sec-v c-up">+0.72%</div></div>
+<div class="sec-r"><div class="sec-nm">에너지 XLE <span style="color:var(--slate3);">(업종)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:4%;"></div></div></div><div class="sec-v c-up">+0.26%</div></div>
+<div class="sec-r"><div class="sec-nm">나스닥 <span style="color:var(--slate3);">(지수)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:2%;"></div></div></div><div class="sec-v c-up">+0.16%</div></div>
+<div class="sec-r"><div class="sec-nm">S&amp;P 500 <span style="color:var(--slate3);">(지수)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"></div><div class="sec-bar-c right"><div class="sb up" style="width:1%;"></div></div></div><div class="sec-v c-up">+0.01%</div></div>
+<div class="sec-r"><div class="sec-nm">다우 <span style="color:var(--slate3);">(지수)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"><div class="sb dn" style="width:1%;"></div></div><div class="sec-bar-c right"></div></div><div class="sec-v c-dn">-0.01%</div></div>
+<div class="sec-r"><div class="sec-nm">금융 XLF <span style="color:var(--slate3);">(업종)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"><div class="sb dn" style="width:4%;"></div></div><div class="sec-bar-c right"></div></div><div class="sec-v c-dn">-0.30%</div></div>
+<div class="sec-r"><div class="sec-nm">커뮤니케이션 XLC <span style="color:var(--slate3);">(업종)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"><div class="sb dn" style="width:6%;"></div></div><div class="sec-bar-c right"></div></div><div class="sec-v c-dn">-0.38%</div></div>
+<div class="sec-r"><div class="sec-nm">경기소비재 XLY <span style="color:var(--slate3);">(업종)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"><div class="sb dn" style="width:6%;"></div></div><div class="sec-bar-c right"></div></div><div class="sec-v c-dn">-0.41%</div></div>
+<div class="sec-r"><div class="sec-nm">필수소비재 XLP <span style="color:var(--slate3);">(업종)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"><div class="sb dn" style="width:10%;"></div></div><div class="sec-bar-c right"></div></div><div class="sec-v c-dn">-0.64%</div></div>
+<div class="sec-r"><div class="sec-nm">헬스케어 XLV <span style="color:var(--slate3);">(업종)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"><div class="sb dn" style="width:10%;"></div></div><div class="sec-bar-c right"></div></div><div class="sec-v c-dn">-0.70%</div></div>
+<div class="sec-r"><div class="sec-nm">브렌트유 <span style="color:var(--slate3);">(원자재)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"><div class="sb dn" style="width:15%;"></div></div><div class="sec-bar-c right"></div></div><div class="sec-v c-dn">-1.00%</div></div>
+<div class="sec-r"><div class="sec-nm">마이크로소프트 <span style="color:var(--slate3);">(종목)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"><div class="sb dn" style="width:60%;"></div></div><div class="sec-bar-c right"></div></div><div class="sec-v c-dn">-3.98%</div></div>
+<div class="sec-r"><div class="sec-nm">테슬라 <span style="color:var(--slate3);">(종목)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"><div class="sb dn" style="width:64%;"></div></div><div class="sec-bar-c right"></div></div><div class="sec-v c-dn">-4.30%</div></div>
+<div class="sec-r"><div class="sec-nm">세일즈포스 <span style="color:var(--slate3);">(종목)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"><div class="sb dn" style="width:70%;"></div></div><div class="sec-bar-c right"></div></div><div class="sec-v c-dn">-4.70%</div></div>
+<div class="sec-r"><div class="sec-nm">어도비 <span style="color:var(--slate3);">(종목)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"><div class="sb dn" style="width:85%;"></div></div><div class="sec-bar-c right"></div></div><div class="sec-v c-dn">-5.66%</div></div>
+<div class="sec-r"><div class="sec-nm">옥타 <span style="color:var(--slate3);">(종목)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"><div class="sb dn" style="width:100%;"></div></div><div class="sec-bar-c right"></div></div><div class="sec-v c-dn">-6.67%</div></div>
+<div class="sec-r"><div class="sec-nm">클라우드플레어 <span style="color:var(--slate3);">(종목)</span></div><div class="sec-vis"><div class="mid"></div><div class="sec-bar-c left"><div class="sb dn" style="width:100%;"></div></div><div class="sec-bar-c right"></div></div><div class="sec-v c-dn">-7.02%</div></div>
+</div>
+<div class="nt" style="margin-top:4px; color:var(--slate3);">업종은 SPDR 업종 ETF, 종목·지수는 네이버증권 종가 기준, 러셀2000은 IWM ETF로 대체, 금은 선물 기준. 막대 길이 = 등락률 크기(상한 100%).</div>
+</div>
+</div>
+<!-- PAGE 2 -->
+<div class="page page-break">
+<div class="stit nb">&#128187; 주요 기술주 · 포트폴리오 관련 종목 (12/9 종가)</div>
+<table class="tbl mb nb">
+<thead>
+<tr><th style="width:80px;">티커</th><th>기업</th><th style="width:90px;">종가($)</th><th style="width:80px;">일간</th><th>핵심</th></tr>
+</thead>
+<tbody>
+<tr><td><span class="tk">NVDA</span><div class="co">NVIDIA</div></td><td>엔비디아</td><td>132.82</td><td><span class="pct-pill up">+2.28%</span></td><td class="nt"><b>★★★반도체 랠리에 동참해 반등 — 분기보고서 제출 여부는 미확인</b></td></tr>
+<tr><td><span class="tk">AVGO</span><div class="co">Broadcom</div></td><td>브로드컴</td><td>316.37</td><td><span class="pct-pill up">+1.39%</span></td><td class="nt"><b>★★실적 발표 앞두고 강세 — 결과는 작성 시점 미발표</b></td></tr>
+<tr><td><span class="tk">AMD</span><div class="co">AMD</div></td><td>AMD</td><td>437.85</td><td><span class="pct-pill up">+4.51%</span></td><td class="nt"><b>★★★AI 칩 동반 강세</b></td></tr>
+<tr><td><span class="tk">MRVL</span><div class="co">Marvell</div></td><td>마벨</td><td>153.88</td><td><span class="pct-pill up">+4.83%</span></td><td class="nt"><b>★★★맞춤형 칩 동반 강세</b></td></tr>
+<tr><td><span class="tk">TSM</span><div class="co">TSMC (ADR)</div></td><td>TSMC</td><td>341.43</td><td><span class="pct-pill up">+1.12%</span></td><td class="nt"><b>★소폭 강세</b></td></tr>
+<tr><td><span class="tk">ASML</span><div class="co">ASML</div></td><td>ASML</td><td>1,309.24</td><td><span class="pct-pill dn">-1.53%</span></td><td class="nt"><b>★반도체 강세 속 예외적 약세</b></td></tr>
+<tr><td><span class="tk">MU</span><div class="co">Micron</div></td><td>마이크론</td><td>739.08</td><td><span class="pct-pill up">+11.11%</span></td><td class="nt"><b>★★★급등 — 반도체법 연계 자사주 매입 제한 만료</b></td></tr>
+<tr><td><span class="tk">SNDK</span><div class="co">Sandisk</div></td><td>샌디스크</td><td>93.42</td><td><span class="pct-pill up">+4.26%</span></td><td class="nt"><b>★★메모리 동반 반등</b></td></tr>
+<tr><td><span class="tk">WDC</span><div class="co">Western Digital</div></td><td>웨스턴디지털</td><td>315.12</td><td><span class="pct-pill up">+5.56%</span></td><td class="nt"><b>★★★스토리지 동반 강세</b></td></tr>
+<tr><td><span class="tk">STX</span><div class="co">Seagate</div></td><td>시게이트</td><td>537.92</td><td><span class="pct-pill up">+4.70%</span></td><td class="nt"><b>★★스토리지 동반 강세</b></td></tr>
+<tr><td><span class="tk">AMAT</span><div class="co">Applied Materials</div></td><td>어플라이드</td><td>325.98</td><td><span class="pct-pill up">+3.03%</span></td><td class="nt"><b>★★장비주 강세</b></td></tr>
+<tr><td><span class="tk">LRCX</span><div class="co">Lam Research</div></td><td>램리서치</td><td>191.72</td><td><span class="pct-pill up">+1.46%</span></td><td class="nt"><b>★소폭 강세</b></td></tr>
+<tr><td><span class="tk">KLAC</span><div class="co">KLA</div></td><td>KLA</td><td>143.60</td><td><span class="pct-pill up">+2.78%</span></td><td class="nt"><b>★★장비주 강세</b></td></tr>
+<tr><td><span class="tk">ADI</span><div class="co">Analog Devices</div></td><td>아날로그디바이스</td><td>345.51</td><td><span class="pct-pill up">+2.16%</span></td><td class="nt"><b>★★아날로그 반등</b></td></tr>
+<tr><td><span class="tk">TXN</span><div class="co">Texas Instruments</div></td><td>텍사스인스트루먼트</td><td>284.52</td><td><span class="pct-pill up">+3.02%</span></td><td class="nt"><b>★★아날로그 반등</b></td></tr>
+<tr><td><span class="tk">MCHP</span><div class="co">Microchip</div></td><td>마이크로칩</td><td>60.91</td><td><span class="pct-pill up">+3.94%</span></td><td class="nt"><b>★★전일 약세분 회복</b></td></tr>
+<tr><td><span class="tk">INTC</span><div class="co">Intel</div></td><td>인텔</td><td>57.55</td><td><span class="pct-pill up">+3.97%</span></td><td class="nt"><b>★★반도체 동반 강세</b></td></tr>
+<tr><td><span class="tk">ARM</span><div class="co">Arm Holdings</div></td><td>ARM</td><td>161.14</td><td><span class="pct-pill up">+5.03%</span></td><td class="nt"><b>★★★설계 IP 강세</b></td></tr>
+<tr><td><span class="tk">QCOM</span><div class="co">Qualcomm</div></td><td>퀄컴</td><td>160.97</td><td><span class="pct-pill up">+2.73%</span></td><td class="nt"><b>★★강세</b></td></tr>
+<tr><td><span class="tk">SMCI</span><div class="co">Super Micro</div></td><td>슈퍼마이크로</td><td>23.87</td><td><span class="pct-pill up">+6.85%</span></td><td class="nt"><b>★★★AI 서버 급반등</b></td></tr>
+<tr><td><span class="tk">DELL</span><div class="co">Dell</div></td><td>델</td><td>353.88</td><td><span class="pct-pill up">+3.48%</span></td><td class="nt"><b>★★AI 서버 강세 연장</b></td></tr>
+<tr><td><span class="tk">HPE</span><div class="co">HPE</div></td><td>HPE</td><td>47.12</td><td><span class="pct-pill up">+0.23%</span></td><td class="nt"><b>★전일 급등 뒤 보합권</b></td></tr>
+<tr><td><span class="tk">ANET</span><div class="co">Arista</div></td><td>아리스타</td><td>195.00</td><td><span class="pct-pill up">+0.71%</span></td><td class="nt"><b>★소폭 강세</b></td></tr>
+<tr><td><span class="tk">LITE</span><div class="co">Lumentum</div></td><td>루멘텀</td><td>582.62</td><td><span class="pct-pill up">+4.56%</span></td><td class="nt"><b>★★광통신 반등</b></td></tr>
+<tr><td><span class="tk">COHR</span><div class="co">Coherent</div></td><td>코히런트</td><td>240.76</td><td><span class="pct-pill up">+4.45%</span></td><td class="nt"><b>★★광통신 반등</b></td></tr>
+<tr><td><span class="tk">CRDO</span><div class="co">Credo</div></td><td>크레도</td><td>94.24</td><td><span class="pct-pill up">+3.73%</span></td><td class="nt"><b>★★AI 연결칩 반등</b></td></tr>
+<tr><td><span class="tk">ALAB</span><div class="co">Astera Labs</div></td><td>아스테라랩스</td><td>192.18</td><td><span class="pct-pill up">+6.06%</span></td><td class="nt"><b>★★★AI 연결칩 급반등</b></td></tr>
+<tr><td><span class="tk">VRT</span><div class="co">Vertiv</div></td><td>버티브</td><td>185.03</td><td><span class="pct-pill up">+3.46%</span></td><td class="nt"><b>★★데이터센터 인프라 강세</b></td></tr>
+<tr><td><span class="tk">ORCL</span><div class="co">Oracle</div></td><td>오라클</td><td>99.36</td><td><span class="pct-pill up">+2.24%</span></td><td class="nt"><b>★★소프트웨어 약세 속 강세</b></td></tr>
+<tr><td><span class="tk">CRWV</span><div class="co">CoreWeave</div></td><td>코어위브</td><td>46.94</td><td><span class="pct-pill up">+4.61%</span></td><td class="nt"><b>★★AI 클라우드 반등</b></td></tr>
+<tr><td><span class="tk">NBIS</span><div class="co">Nebius</div></td><td>네비우스</td><td>100.11</td><td><span class="pct-pill up">+8.19%</span></td><td class="nt"><b>★★★AI 클라우드 급반등</b></td></tr>
+<tr><td><span class="tk">PLTR</span><div class="co">Palantir</div></td><td>팔란티어</td><td>188.41</td><td><span class="pct-pill up">+2.16%</span></td><td class="nt"><b>★★소프트웨어 중 예외적 강세</b></td></tr>
+<tr><td><span class="tk">CEG</span><div class="co">Constellation</div></td><td>컨스텔레이션</td><td>242.32</td><td><span class="pct-pill up">+0.92%</span></td><td class="nt"><b>★소폭 강세</b></td></tr>
+<tr><td><span class="tk">VST</span><div class="co">Vistra</div></td><td>비스트라</td><td>137.04</td><td><span class="pct-pill up">+4.57%</span></td><td class="nt"><b>★★전력주 강세</b></td></tr>
+<tr><td><span class="tk">GEV</span><div class="co">GE Vernova</div></td><td>GE 버노바</td><td>741.49</td><td><span class="pct-pill up">+0.26%</span></td><td class="nt"><b>★보합권</b></td></tr>
+<tr><td><span class="tk">AMZN</span><div class="co">Amazon</div></td><td>아마존</td><td>257.55</td><td><span class="pct-pill dn">-0.72%</span></td><td class="nt"><b>★소폭 약세</b></td></tr>
+<tr><td><span class="tk">MSFT</span><div class="co">Microsoft</div></td><td>마이크로소프트</td><td>457.89</td><td><span class="pct-pill dn">-3.98%</span></td><td class="nt"><b>★★★급락 — 코파일럿 관련 애널리스트 경고·소프트웨어 매도</b></td></tr>
+<tr><td><span class="tk">GOOGL</span><div class="co">Alphabet</div></td><td>알파벳</td><td>282.54</td><td><span class="pct-pill dn">-0.71%</span></td><td class="nt"><b>★소폭 약세</b></td></tr>
+<tr><td><span class="tk">META</span><div class="co">Meta Platforms</div></td><td>메타</td><td>651.17</td><td><span class="pct-pill dn">-1.43%</span></td><td class="nt"><b>★약세</b></td></tr>
+<tr><td><span class="tk">AAPL</span><div class="co">Apple</div></td><td>애플</td><td>352.27</td><td><span class="pct-pill dn">-0.50%</span></td><td class="nt"><b>★소폭 약세</b></td></tr>
+<tr><td><span class="tk">TSLA</span><div class="co">Tesla</div></td><td>테슬라</td><td>349.02</td><td><span class="pct-pill dn">-4.30%</span></td><td class="nt"><b>★★★약세 재개(사유 미확인)</b></td></tr>
+<tr><td><span class="tk">CRM</span><div class="co">Salesforce</div></td><td>세일즈포스</td><td>174.77</td><td><span class="pct-pill dn">-4.70%</span></td><td class="nt"><b>★★★소프트웨어 동반 매도</b></td></tr>
+<tr><td><span class="tk">ADBE</span><div class="co">Adobe</div></td><td>어도비</td><td>208.10</td><td><span class="pct-pill dn">-5.66%</span></td><td class="nt"><b>★★★정규장 급락 뒤 실적 발표 후 시간외 추가 약세</b></td></tr>
+<tr><td><span class="tk">NOW</span><div class="co">ServiceNow</div></td><td>서비스나우</td><td>83.98</td><td><span class="pct-pill dn">-2.54%</span></td><td class="nt"><b>★★소프트웨어 약세</b></td></tr>
+<tr><td><span class="tk">SNPS</span><div class="co">Synopsys</div></td><td>시놉시스</td><td>457.33</td><td><span class="pct-pill up">+8.94%</span></td><td class="nt"><b>★★★내년 가이던스 기대 상회로 급등</b></td></tr>
+<tr><td><span class="tk">PANW</span><div class="co">Palo Alto</div></td><td>팔로알토</td><td>455.87</td><td><span class="pct-pill dn">-3.23%</span></td><td class="nt"><b>★★보안주 반락</b></td></tr>
+<tr><td><span class="tk">CRWD</span><div class="co">CrowdStrike</div></td><td>크라우드스트라이크</td><td>246.37</td><td><span class="pct-pill dn">-4.22%</span></td><td class="nt"><b>★★보안주 반락</b></td></tr>
+<tr><td><span class="tk">ZS</span><div class="co">Zscaler</div></td><td>지스케일러</td><td>275.07</td><td><span class="pct-pill dn">-4.28%</span></td><td class="nt"><b>★★보안주 반락</b></td></tr>
+<tr><td><span class="tk">NET</span><div class="co">Cloudflare</div></td><td>클라우드플레어</td><td>349.60</td><td><span class="pct-pill dn">-7.02%</span></td><td class="nt"><b>★★★보안주 낙폭 최대</b></td></tr>
+<tr><td><span class="tk">FTNT</span><div class="co">Fortinet</div></td><td>포티넷</td><td>175.81</td><td><span class="pct-pill dn">-4.74%</span></td><td class="nt"><b>★★전일 급등분 일부 반납</b></td></tr>
+<tr><td><span class="tk">OKTA</span><div class="co">Okta</div></td><td>옥타</td><td>208.56</td><td><span class="pct-pill dn">-6.67%</span></td><td class="nt"><b>★★★전일 급등분 반납</b></td></tr>
+<tr><td><span class="tk">S</span><div class="co">SentinelOne</div></td><td>센티넬원</td><td>32.11</td><td><span class="pct-pill dn">-4.66%</span></td><td class="nt"><b>★★보안주 반락</b></td></tr>
+<tr><td><span class="tk">MDB</span><div class="co">MongoDB</div></td><td>몽고DB</td><td>270.65</td><td><span class="pct-pill up">+0.77%</span></td><td class="nt"><b>★소폭 강세</b></td></tr>
+<tr><td><span class="tk">SNOW</span><div class="co">Snowflake</div></td><td>스노우플레이크</td><td>292.24</td><td><span class="pct-pill dn">-2.02%</span></td><td class="nt"><b>★★소프트웨어 약세</b></td></tr>
+<tr><td><span class="tk">ANT</span><div class="co">Anthropic</div></td><td>앤트로픽</td><td>118.47</td><td><span class="pct-pill up">+1.43%</span></td><td class="nt"><b>★소폭 강세(전일 종가 대비)</b></td></tr>
+<tr><td><span class="tk">IONQ</span><div class="co">IonQ</div></td><td>아이온큐</td><td>32.17</td><td><span class="pct-pill up">+3.61%</span></td><td class="nt"><b>★★양자 테마 반등</b></td></tr>
+<tr><td><span class="tk">COIN</span><div class="co">Coinbase</div></td><td>코인베이스</td><td>107.39</td><td><span class="pct-pill up">+8.84%</span></td><td class="nt"><b>★★★비트코인 반등에 급등</b></td></tr>
+<tr><td><span class="tk">MSTR</span><div class="co">Strategy</div></td><td>스트래티지</td><td>70.10</td><td><span class="pct-pill up">+8.85%</span></td><td class="nt"><b>★★★비트코인 반등 수혜 — 나스닥100 상승 선두</b></td></tr>
+<tr><td><span class="tk">LLY</span><div class="co">Eli Lilly</div></td><td>일라이릴리</td><td>1,407.56</td><td><span class="pct-pill dn">-1.16%</span></td><td class="nt"><b>★약세</b></td></tr>
+<tr><td><span class="tk">UNH</span><div class="co">UnitedHealth</div></td><td>유나이티드헬스</td><td>359.68</td><td><span class="pct-pill dn">-0.53%</span></td><td class="nt"><b>★소폭 약세</b></td></tr>
+<tr><td><span class="tk">WMT</span><div class="co">Walmart</div></td><td>월마트</td><td>126.22</td><td><span class="pct-pill flt">보합</span></td><td class="nt"><b>★보합</b></td></tr>
+<tr><td><span class="tk">BABA</span><div class="co">Alibaba (ADR)</div></td><td>알리바바</td><td>87.56</td><td><span class="pct-pill up">+0.70%</span></td><td class="nt"><b>★소폭 강세</b></td></tr>
+</tbody>
+</table>
+<div class="nt" style="margin:-4px 0 10px; color:var(--slate3);">종가·등락률은 네이버증권 해외주식 API(12/9 정규장). 「핵심」 사유는 기사로 확인된 것만 적었다 — 마이크론(반도체법 연계 자사주 매입 제한 만료·Yahoo), 마이크로소프트(코파일럿 관련 애널리스트 경고·소프트웨어 매도·GuruFocus), 시놉시스(내년 전망 기대 상회), 크립토주(비트코인 반등). 모딘·테슬라의 당일 등락 사유는 확인하지 못했다. 시간외(네이버 초기 시세, 16:09 ET): 어도비 -8.20%(장 마감 후 실적 발표 — 세부 미확인), 브로드컴 보합(작성 시점 실적 미발표), 엔비디아 -0.55%. 앤트로픽은 전일 종가 대비.</div>
+<div class="g2 mb nb">
+<div>
+<div class="stit">&#128200; 강세 (메모리·반도체·크립토)</div>
+<table class="tbl">
+<thead>
+<tr><th>티커</th><th>일간</th><th>핵심</th></tr></thead>
+<tbody>
+<tr><td class="tk">모딘 MOD</td><td><span class="pct-pill up">+22.70%</span></td><td class="nt"><b>★★★급등 연장(당일 사유 미확인)</b></td></tr>
+<tr><td class="tk">마이크론 MU</td><td><span class="pct-pill up">+11.11%</span></td><td class="nt"><b>★★★자사주 매입 제한 만료</b></td></tr>
+<tr><td class="tk">시놉시스 SNPS</td><td><span class="pct-pill up">+8.94%</span></td><td class="nt"><b>★★★내년 전망 기대 상회</b></td></tr>
+<tr><td class="tk">스트래티지 MSTR</td><td><span class="pct-pill up">+8.85%</span></td><td class="nt"><b>★★★비트코인 5만 달러 회복</b></td></tr>
+<tr><td class="tk">코인베이스 COIN</td><td><span class="pct-pill up">+8.84%</span></td><td class="nt"><b>★★★크립토주 동반 급등</b></td></tr>
+<tr><td class="tk">네비우스 NBIS</td><td><span class="pct-pill up">+8.19%</span></td><td class="nt"><b>★★AI 클라우드 반등</b></td></tr>
+<tr><td class="tk">슈퍼마이크로 SMCI</td><td><span class="pct-pill up">+6.85%</span></td><td class="nt"><b>★★AI 서버 급반등</b></td></tr>
+<tr><td class="tk">아스테라랩스 ALAB</td><td><span class="pct-pill up">+6.06%</span></td><td class="nt"><b>★★AI 연결칩 반등</b></td></tr>
+</tbody>
+</table>
+</div>
+<div>
+<div class="stit">&#128201; 약세 (소프트웨어·보안·테슬라)</div>
+<table class="tbl">
+<thead>
+<tr><th>티커</th><th>일간</th><th>핵심</th></tr></thead>
+<tbody>
+<tr><td class="tk">클라우드플레어 NET</td><td><span class="pct-pill dn">-7.02%</span></td><td class="nt"><b>★★★보안주 낙폭 최대</b></td></tr>
+<tr><td class="tk">옥타 OKTA</td><td><span class="pct-pill dn">-6.67%</span></td><td class="nt"><b>★★★전일 급등분 반납</b></td></tr>
+<tr><td class="tk">어도비 ADBE</td><td><span class="pct-pill dn">-5.66%</span></td><td class="nt"><b>★★★실적 전후 연속 약세</b></td></tr>
+<tr><td class="tk">포티넷 FTNT</td><td><span class="pct-pill dn">-4.74%</span></td><td class="nt"><b>★★보안주 반락</b></td></tr>
+<tr><td class="tk">세일즈포스 CRM</td><td><span class="pct-pill dn">-4.70%</span></td><td class="nt"><b>★★소프트웨어 매도</b></td></tr>
+<tr><td class="tk">센티넬원 S</td><td><span class="pct-pill dn">-4.66%</span></td><td class="nt"><b>★★보안주 반락</b></td></tr>
+<tr><td class="tk">테슬라 TSLA</td><td><span class="pct-pill dn">-4.30%</span></td><td class="nt"><b>★★약세 재개</b></td></tr>
+<tr><td class="tk">마이크로소프트 MSFT</td><td><span class="pct-pill dn">-3.98%</span></td><td class="nt"><b>★★★코파일럿 우려</b></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="stit nb">&#127472;&#127479; 한국 시장 영향 매핑 (12/10 목)</div>
+<div class="g2 mb nb">
+<div class="kr-card">
+<div class="kr-hdr">상대 우호 — HBM·메모리, 반도체 장비, AI 서버·연결 부품, 설계</div>
+<div class="kr-body">
+<div class="kr-r"><div class="kr-sec">HBM·메모리</div><div class="kr-desc">마이크론 급등과 스토리지 동반 강세. SK하이닉스·삼성전자 전일 약세 되돌림 기대.</div><div class="kr-impact c-up">우호</div></div>
+<div class="kr-r"><div class="kr-sec">반도체 장비</div><div class="kr-desc">미 장비주 동반 강세. 한미반도체·원익IPS 심리 개선.</div><div class="kr-impact c-up">우호</div></div>
+<div class="kr-r"><div class="kr-sec">AI 서버·연결</div><div class="kr-desc">슈퍼마이크로·아스테라랩스 급반등. 이수페타시스 등 기판·연결 부품 반등 여지.</div><div class="kr-impact c-up">관찰</div></div>
+<div class="kr-r"><div class="kr-sec">설계·IP</div><div class="kr-desc">시놉시스 전망 호조로 급등. 가온칩스 등 디자인하우스 관찰.</div><div class="kr-impact c-up">관찰</div></div>
+</div>
+</div>
+<div class="kr-card">
+<div class="kr-hdr">약세·유의 — 소프트웨어·보안, 인터넷·플랫폼, 2차전지</div>
+<div class="kr-body">
+<div class="kr-r"><div class="kr-sec">소프트웨어·보안</div><div class="kr-desc">마이크로소프트·보안주 급락, 어도비 시간외 추가 약세. 국내 SW·보안 테마 차익 매물 유의.</div><div class="kr-impact c-dn">유의</div></div>
+<div class="kr-r"><div class="kr-sec">인터넷·플랫폼</div><div class="kr-desc">빅테크 대부분 약세. 네이버·카카오 상대 부진 가능.</div><div class="kr-impact c-dn">유의</div></div>
+<div class="kr-r"><div class="kr-sec">2차전지·전기차</div><div class="kr-desc">테슬라 약세 재개. LG에너지솔루션 등 심리 부담.</div><div class="kr-impact c-dn">유의</div></div>
+<div class="kr-r"><div class="kr-sec">환율·금리</div><div class="kr-desc">미 금리 하락·달러 약세로 원화 안정. 내년 추가 인상 시사는 중기 부담.</div><div class="kr-impact">중립</div></div>
+</div>
+</div>
+</div>
+<div class="g2 nb">
+<div>
+<div class="stit">&#127757; 매크로 · 정책</div>
+<div class="dcard" style="margin-bottom:6px;">
+<div class="dcard-t">&#127963; 연준 인상 — 내년 추가 인상 시사</div>
+<div class="nt"><b>예상대로 인상, 만장일치. 점도표는 내년 추가 인상 쪽으로 이동</b>. ① <b>★★★워시 의장은 다음 회의 방향을 약속하지 않음 — 물가는 악화되진 않았지만 여전히 높다는 진단</b> ② <b>★★결정 직후 지수 급락, 회견 중 상당 부분 회복</b> ③ <b>★채권금리는 오히려 하락 — 장기채 강세</b>. <b>한국 시사점</b>: ① <b>★★불확실성 해소로 위험선호 소폭 회복, 오늘 밤 물가지표가 다음 변수</b>.</div>
+</div>
+<div class="dcard">
+<div class="dcard-t">&#129689; 금·은 강세 · 비트코인 반등 · 유가 약보합</div>
+<div class="nt"><b>달러 약세 속 귀금속 강세, 비트코인은 일주일 만에 주요 고지 회복</b>. ① <b>★★크립토주 급등 — 스트래티지가 나스닥100 상승 선두</b> ② <b>★브렌트는 약세, WTI는 보합</b> ③ <b>★중동 해상 리스크는 상존</b>. <b>한국 시사점</b>: ① <b>★원자재 영향 중립, 귀금속 관련주 관찰</b>.</div>
+</div>
+</div>
+<div>
+<div class="stit">&#127919; 이벤트 · 다음 관문</div>
+<div class="dcard" style="margin-bottom:6px;">
+<div class="dcard-t">&#128190; 마이크론 급등 — 반도체 순환매 주도</div>
+<div class="nt">핵심 = <b>반도체법 지원 조건이던 자사주 매입 제한이 만료되며 주주환원 기대 급부상</b>. ① <b>★★★스토리지·장비·AI 연결칩까지 동반 강세</b> ② <b>★★엔비디아도 반등, 분기보고서 제출 여부는 미확인</b> ③ <b>★ASML만 예외적 약세</b>. 한국 매핑: <b>★★★HBM 대형주 반등 계기</b>.</div>
+</div>
+<div class="dcard">
+<div class="dcard-t">&#128187; 소프트웨어 급락 · 실적 시즌 2막</div>
+<div class="nt">정리: ① <b>★★★마이크로소프트가 코파일럿 우려로 급락, 보안주는 전일 반등분을 대부분 반납</b> ② <b>★★어도비는 실적 발표 후 시간외 추가 약세</b> ③ <b>★브로드컴 실적은 작성 시점 미발표 — AI 매출 전망이 관건</b>. 한국 매핑: <b>★★브로드컴 결과가 AI 반도체 랠리 지속 여부 결정</b>.</div>
+</div>
+</div>
+</div>
+</div>
+<!-- PAGE 3 -->
+<div class="page page-break">
+<div class="stit nb">&#128200; 분석 · 인사이트</div>
+<div class="g2 mb">
+<div>
+<div class="ins i-green nb">
+<span class="ins-tag" style="background:var(--green-bg); color:var(--green);">MU +11.11% · SOX +3.29% · WDC +5.56% · AMD +4.51%</span>
+<h3>「Memory Leads the Chips」</h3>
+<p>핵심 = <b>반도체가 연준 결정과 무관하게 독자 랠리</b>. ① <b>★★★마이크론의 주주환원 기대가 메모리·스토리지 전반으로 확산</b> ② <b>★★AI 서버·연결칩·장비까지 광범위한 반등</b> ③ <b>★엔비디아는 동참했지만 상대적으로 덜 올랐다</b>. <b>핵심 시사점</b>: ① <b>「AI 공급망 내에서도 메모리 선호 뚜렷」</b>.</p>
+</div>
+<div class="ins i-red nb">
+<span class="ins-tag" style="background:var(--red-bg); color:var(--red);">MSFT -3.98% · NET -7.02% · OKTA -6.67% · ADBE -5.66%</span>
+<h3>「Software Gives It Back」</h3>
+<p>핵심 = <b>전일 급반등했던 소프트웨어·보안이 하루 만에 되돌림</b>. ① <b>★★★마이크로소프트 코파일럿 우려가 업종 전반 매도로 번짐</b> ② <b>★★어도비는 정규장·시간외 연속 약세</b> ③ <b>★팔란티어·오라클만 예외</b>. <b>핵심 시사점</b>: ① <b>「AI가 소프트웨어 수익을 잠식한다는 우려 재점화」</b>.</p>
+</div>
+</div>
+<div>
+<div class="ins i-blue nb">
+<span class="ins-tag" style="background:var(--blue-bg); color:var(--blue);">기준금리 4.00~4.25% · 2027 중간값 4.625% · 10Y 4.96%</span>
+<h3>「Hawkish Hike, Calm Bonds」</h3>
+<p>핵심 = <b>매파적 점도표에도 채권금리는 하락</b>. ① <b>★★★내년 추가 인상 경로가 이미 상당 부분 반영됐다는 해석</b> ② <b>★★결정 직후 변동성 확대 뒤 빠르게 진정</b> ③ <b>★달러 약세·금 강세</b>. <b>핵심 시사점</b>: ① <b>「이벤트 소화 — 이제 물가지표가 금리 방향 결정」</b>.</p>
+</div>
+<div class="ins i-amber nb">
+<span class="ins-tag" style="background:var(--amber-bg); color:var(--amber);">MSTR +8.85% · COIN +8.84% · MOD +22.70% · TSLA -4.30%</span>
+<h3>「Risk Appetite, Selectively」</h3>
+<p>핵심 = <b>위험선호는 살아 있지만 매우 선택적</b>. ① <b>★★★비트코인 반등에 크립토주 급등</b> ② <b>★★모딘은 냉각 테마로 급등 연장</b> ③ <b>★테슬라는 약세 재개</b>. <b>핵심 시사점</b>: ① <b>「지수 보합 뒤 종목 간 격차 극대화 — 순환매 장세」</b>.</p>
+</div>
+</div>
+</div>
+<div class="strat nb">
+<div class="strat-mode">&#127919; 목요일 전략 — HBM 반등 활용 · 소프트웨어 비중 경계 · 브로드컴·물가 확인</div>
+<ul class="strat-list">
+<li><span class="bullet">1</span><span><b>★★★HBM·메모리 — 반등 시 보유 유지</b>. ① <b>★마이크론 급등이 전일 약세 되돌림 근거</b> ② <b>★갭 상승 추격보다 눌림 대기</b>.</span></li>
+<li><span class="bullet">2</span><span><b>★★반도체 장비 — 우호 관찰</b>. ① <b>★미 장비주 동반 강세</b> ② <b>★ASML 약세는 개별 이슈로 판단</b>.</span></li>
+<li><span class="bullet">3</span><span><b>★★소프트웨어·인터넷 — 비중 경계</b>. ① <b>★마이크로소프트·어도비 약세</b> ② <b>★전일 반등분 차익 우선</b>.</span></li>
+<li><span class="bullet">4</span><span><b>★AI 서버·연결 부품 — 선별 접근</b>. ① <b>★미 관련주 급반등</b> ② <b>★브로드컴 실적 확인 후 대응</b>.</span></li>
+<li><span class="bullet">5</span><span><b>현금 30%·헷지 10% 유지</b>. ① <b>★★★브로드컴 실적 반응</b> ② <b>★★오늘 밤 소비자물가</b> ③ <b>★엔비디아 분기보고서 제출 확인</b>. 「레버리지 확대는 물가 확인 후」.</span></li>
+</ul>
+</div>
+<div class="g2 nb" style="margin-top:10px;">
+<div>
+<div class="stit">&#128197; D-Day 일정 (12/10 목~)</div>
+<div class="sched">
+<div class="dr"><span class="dr-l">&#128200; ★★★브로드컴 실적 반응 (장 마감 후 발표) <span class="tag r">최중요</span></span><span class="dr-r">12/10(목) 한국장</span></div>
+<div class="dr"><span class="dr-l">&#128202; ★★★11월 소비자물가(CPI) <span class="tag r">중요</span></span><span class="dr-r">12/10(목) 22:30 KST</span></div>
+<div class="dr"><span class="dr-l">&#128196; ★★엔비디아 분기보고서 제출 여부 <span class="tag r">중요</span></span><span class="dr-r">확인 필요</span></div>
+<div class="dr"><span class="dr-l">&#128200; ★앤트로픽 나스닥100 편입(보도) <span class="tag y">시장</span></span><span class="dr-r">12/21(월)</span></div>
+<div class="dr"><span class="dr-l">&#127963; ★★다음 FOMC <span class="tag y">정책</span></span><span class="dr-r">1/27</span></div>
+<div class="dr"><span class="dr-l">&#127760; ★★미·중 무역 휴전 만료 <span class="tag r">중요</span></span><span class="dr-r">1/10</span></div>
+</div>
+</div>
+<div>
+<div class="stit">&#9888; 리스크 체크</div>
+<div class="ins i-red" style="margin-bottom:6px;">
+<span class="ins-tag" style="background:var(--red-bg); color:var(--red);">물가 리스크</span>
+<h3>「Hot CPI」</h3>
+<p>리스크 1순위 — <b>물가가 예상보다 높게 나와 1월 추가 인상 기대가 굳어지는 경우</b>. ① <b>★★★금리 재상승·성장주 압박</b> ② <b>★★달러 강세·환율 재상승</b>. <b>대응</b>: 발표 전 추격 매수 자제.</p>
+</div>
+<div class="ins i-amber">
+<span class="ins-tag" style="background:var(--amber-bg); color:var(--amber);">실적 리스크</span>
+<h3>「Broadcom Guide」</h3>
+<p>리스크 2순위 — <b>브로드컴 AI 매출 전망이 기대에 못 미치는 경우</b>. ① <b>★★★반도체 랠리 하루 만에 되돌림 가능</b> ② <b>★★국내 HBM·기판 변동성 확대</b>. <b>대응</b>: 결과 확인 전 비중 확대 보류.</p>
+</div>
+</div>
+</div>
+<div class="summ nb" style="margin-top:10px;">
+<div class="summ-hdr">&#128204; 핵심 3줄 요약</div>
+<div class="summ-body">
+<div class="summ-item"><div class="summ-n">1</div><div class="summ-t"><b>연준 인상·내년 추가 인상 시사 — 지수는 보합 마감</b>. 결정 직후 밀렸다가 워시 의장 회견 뒤 회복했고, 채권금리는 오히려 내렸다.</div></div>
+<div class="summ-item"><div class="summ-n">2</div><div class="summ-t"><b>반도체 급등 vs 소프트웨어 급락</b>. ① <b>★★★마이크론 급등(+11%)이 메모리·장비 랠리 주도</b> ② <b>★★마이크로소프트·보안주·어도비 약세</b> ③ <b>★크립토주·금 강세</b>.</div></div>
+<div class="summ-item"><div class="summ-n">3</div><div class="summ-t">한국 시장 영향(12/10 목) — <b>메모리 약세 되돌림 기대</b>. <b>★우호</b>: HBM·장비·AI 서버 부품. <b>★유의</b>: 소프트웨어·인터넷·2차전지. <b>★★브로드컴·물가 확인 전 현금 30% 유지</b>.</div></div>
+</div>
+</div>
+<div class="ftr nb">
+<p><b>출처</b>: 지수·종목 종가 — 네이버증권 해외 API(12/9 정규장) S&amp;P 500 7,258.07(+0.01%)·나스닥 24,063.38(+0.16%)·다우 50,735.17(-0.01%)·SOX 9,228.14(+3.29%). VIX는 네이버 15:53 ET 값. 러셀2000은 IWM ETF 등락으로 대체. 금리·환율·원자재는 네이버 시장지표. 연준 결정(4.00~4.25%, 12대0)·점도표는 Eurasia Business News·FatTail(회견 자막 기반 요약), 마이크론 자사주 매입 제한 만료·크립토주·비트코인은 Yahoo Finance 라이브(장중), 마이크로소프트·소프트웨어 매도는 GuruFocus(장중), 시놉시스 전망은 coin-turk(장 초반). 시간외 등락은 네이버 초기 시세(16:09 ET). 기사는 장중 작성본이라 사유 설명은 마감 시점과 다를 수 있다. 공포·탐욕 수치는 추정.</p>
+<p>본 자료는 정보 제공 목적이며 투자 권유가 아닙니다. 투자 결정의 책임은 본인에게 있습니다.</p>
+<p>생성: 2026-12-10 06:30 KST · 미국 시장 모닝 브리핑 (12/9 수 종가 기준 · 10Y 4.96%·WTI $82.13·금 $3,875.50·VIX 21.15·KOSPI 5,260.88)</p>
+</div>
+</div>
+</body>
+</html>
